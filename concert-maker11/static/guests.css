@@ -1,0 +1,567 @@
+/* guests.css - стили для страницы "Гостям" */
+
+/* Общие стили для страницы */
+.main_page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Заголовок страницы */
+.page_header {
+    text-align: center;
+    margin: 40px 0 30px;
+    padding: 20px;
+    background: linear-gradient(#4E3333, #697F8B 0%, #021A5C 100%);
+    border-radius: 15px;
+    color: white;
+}
+
+.page_title {
+    font-size: 2.5em;
+    margin: 0 0 10px;
+    font-weight: 700;
+}
+
+.page_subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Навигация по странице */
+.page_navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0 40px;
+    flex-wrap: wrap;
+}
+
+.nav_link {
+    padding: 12px 25px;
+    background-color: #f8f9fa;
+    color: #495057;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border: 1px solid #dee2e6;
+}
+
+.nav_link:hover {
+    background-color: #667eea;
+    color: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Секции контента */
+.content_section {
+    margin: 60px 0;
+    scroll-margin-top: 30px; /* Для плавного скролла к якорю */
+}
+
+.section_title {
+    font-size: 2em;
+    color: #333;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+    display: inline-block;
+}
+
+/* БЛОК ПРАВИЛ (сетка) */
+.rules_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.rule_card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.rule_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.15);
+}
+
+.rule_icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.rule_title {
+    font-size: 1.3em;
+    color: #333;
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+.rule_list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rule_list li {
+    padding: 8px 0 8px 25px;
+    position: relative;
+    color: #666;
+    line-height: 1.5;
+}
+
+.rule_list li:before {
+    content: "•";
+    color: #667eea;
+    font-weight: bold;
+    position: absolute;
+    left: 5px;
+}
+
+/* БЛОК FAQ */
+.faq_container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq_item {
+    margin-bottom: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+}
+
+.faq_question {
+    background-color: #f8f9fa;
+    padding: 18px 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #333;
+    transition: background-color 0.3s ease;
+}
+
+.faq_question:hover {
+    background-color: #e9ecef;
+}
+
+.faq_q {
+    font-size: 1.1em;
+}
+
+.faq_toggle {
+    font-size: 0.9em;
+    color: #667eea;
+    transition: transform 0.3s ease;
+}
+
+.faq_item.active .faq_toggle {
+    transform: rotate(180deg);
+}
+
+.faq_answer {
+    max-height: 0;
+    padding: 0 20px;
+    background-color: white;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq_item.active .faq_answer {
+    max-height: 200px; /* Достаточно для контента */
+    padding: 20px;
+}
+
+.faq_answer p {
+    margin: 0;
+    color: #FFFFFF;
+    line-height: 1.6;
+}
+
+/* БЛОК КАРТЫ */
+.map_container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.map_info {
+    padding-right: 20px;
+}
+
+.info_title {
+    font-size: 1.2em;
+    color: #333;
+    margin: 20px 0 10px;
+}
+
+.info_title:first-of-type {
+    margin-top: 0;
+}
+
+.address_text {
+    font-size: 1.1em;
+    color: #667eea;
+    font-weight: 500;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.transport_item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.transport_icon {
+    font-size: 1.5em;
+    min-width: 30px;
+    text-align: center;
+}
+
+.transport_text {
+    color: #666;
+    line-height: 1.5;
+}
+
+.transport_text strong {
+    color: #333;
+}
+
+.contact_block p {
+    margin: 10px 0;
+    color: #666;
+}
+
+.contact_block a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact_block a:hover {
+    text-decoration: underline;
+}
+
+.map_frame {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.map_placeholder {
+    background: #e9ecef;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+}
+
+.map_placeholder iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.map_buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    justify-content: center;
+}
+
+.map_button {
+    padding: 10px 20px;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    border: 1px solid #667eea;
+    transition: all 0.3s ease;
+    text-align: center;
+    flex: 1;
+}
+
+.map_button:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Кнопка "Наверх" */
+.back_to_top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    z-index: 100;
+}
+
+.back_to_top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back_to_top:hover {
+    background: #764ba2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* Подвал */
+.footer {
+    background: #f8f9fa;
+    padding: 30px 0;
+    border-top: 1px solid #dee2e6;
+}
+
+.footer_container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer_copyright {
+    color: #666;
+}
+
+.footer_social {
+    display: flex;
+    gap: 15px;
+}
+
+.social_link {
+    color: #666;
+    text-decoration: none;
+    width: 35px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid #dee2e6;
+}
+
+.social_link:hover {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main_page {
+        padding: 15px;
+    }
+
+    .page_title {
+        font-size: 2em;
+    }
+
+    .map_container {
+        grid-template-columns: 1fr;
+    }
+
+    .map_info {
+        padding-right: 0;
+    }
+
+    .page_navigation {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav_link {
+        width: 100%;
+        text-align: center;
+    }
+
+    .rules_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .back_to_top {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rule_card, .faq_item {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Flash сообщения (как в других страницах) */
+.flash_messages {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.flash_message {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.flash_success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash_error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash_info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+
+/* Стили для FAQ */
+.faq_container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq_item {
+    margin-bottom: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    background: white;
+}
+
+/* Убираем стандартный маркер у details */
+.faq_item summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.faq_item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq_question {
+    background-color: #021A5C;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: white;
+    transition: background-color 0.3s ease;
+}
+
+.faq_question:hover {
+    background-color: #A2BDD8;
+}
+
+.faq_q {
+    font-size: 1.1em;
+}
+
+.faq_toggle {
+    font-size: 1em;
+    color: #667eea;
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+/* Поворот стрелки при открытом details */
+.faq_item[open] .faq_toggle {
+    transform: rotate(180deg);
+}
+
+.faq_answer {
+    padding: 25px 20px;  /* Увеличил вертикальный padding */
+    background-color: #4B7CFF;
+    color: #000000;
+    line-height: 1.8;  /* Увеличил межстрочный интервал */
+    border-top: 1px solid #FFFFFF;
+    font-size: 1.05em;  /* Немного увеличил шрифт */
+    min-height: 80px;  /* Минимальная высота для ответа */
+}
+
+.faq_answer p {
+    margin: 0;
+}
+
+/* Убираем свободное место сверху (если оно есть) */
+.content_section {
+    margin: 40px 0;  /* Уменьшил отступы между секциями */
+    scroll-margin-top: 30px;
+}
+
+.section_title {
+    font-size: 2em;
+    color: #F9F9F9;
+    margin-bottom: 25px;  /* Уменьшил отступ после заголовка */
+    padding-bottom: 15px;
+    border-bottom: 3px solid #667eea;
+    display: inline-block;
+}
+
+/* Для первого заголовка убираем верхний отступ */
+.content_section:first-of-type {
+    margin-top: 20px;
+}

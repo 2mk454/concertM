@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пространство | Concert maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='space.css') }}">
+</head>
+<body>
+
+<div class="upper_menu">
+    <a class="concert_maker_main_name" href="/">Concert maker</a>
+    <div class="user_tablet">
+        {% if userdata.is_placeholder %}
+        <a class="placeholder_login_button" href="login">Login</a>
+        {% else %}
+        <div class="userdata_name">{{userdata.name}}</div>
+        {% endif %}
+        <img class="userdata_photo" src="{{userdata.photo}}">
+    </div>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div class="main_page">
+    <!-- Заголовок раздела -->
+    <h1 class="title">Пространство</h1>
+    <p class="lower_title">Найдите идеальную площадку для своих занятий.</p>
+
+    <!-- Горизонтальный ползунок с типами пространства -->
+    <div class="space_tabs_container">
+        <div class="space_tabs_wrapper">
+            <a href="#lounge" class="space_tab active">Лаунж-зона</a>
+            <a href="#studio" class="space_tab">Студия</a>
+            <a href="#dressing" class="space_tab">Сценка</a>
+            <a href="#bar" class="space_tab">Барная зона</a>
+            <a href="#tech" class="space_tab">Техническая зона</a>
+            <a href="#history" class="space_tab">История</a>
+        </div>
+    </div>
+
+    <!-- БЛОК 1: ГЛАВНАЯ СЦЕНА -->
+    <section id="main_stage" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space1.jpg') }}" alt="Главная сцена" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Главная+сцена'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Главная сцена</h2>
+                <ul class="space_card_list">
+                    <li>Площадь сцены: 120 м²</li>
+                    <li>Вместимость: до 500 человек</li>
+                    <li>Профессиональный звук JBL</li>
+                    <li>Световое шоу Martin</li>
+                    <li>LED-экран 8х4 метра</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 2: ЛАУНЖ-ЗОНА -->
+    <section id="lounge" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space2.jpg') }}" alt="Лаунж-зона" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Лаунж-зона'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Лаунж-зона</h2>
+                <ul class="space_card_list">
+                    <li>Вместимость: до 100 человек</li>
+                    <li>Мягкие диваны и кресла</li>
+                    <li>Отдельный бар</li>
+                    <li>Панорамные окна</li>
+                    <li>Wi-Fi для гостей</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 3: СТУДИЯ ЗВУКОЗАПИСИ -->
+    <section id="studio" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space3.jpg') }}" alt="Студия" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Студия'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Студия звукозаписи</h2>
+                <ul class="space_card_list">
+                    <li>Оборудование Neumann</li>
+                    <li>Полная звукоизоляция</li>
+                    <li>Акустическая обработка</li>
+                    <li>Звукорежиссер в комплекте</li>
+                    <li>Репетиционная база</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 4: Сценка -->
+    <section id="dressing" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space44.jpg') }}" alt="Гримерки" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Гримерки'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Мини-сцена</h2>
+                <ul class="space_card_list">
+                    <li>Просторная сцена</li>
+                    <li>Мало спецэффектов</li>
+                    <li>Нет сидений</li>
+                    <li>Хороший выбор для начинающих</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 5: БАРНАЯ ЗОНА -->
+    <section id="bar" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space5.jpg') }}" alt="Бар" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Бар'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Барная зона</h2>
+                <ul class="space_card_list">
+                    <li>Авторские коктейли</li>
+                    <li>Закуски от шеф-повара</li>
+                    <li>Барная стойка на 30 мест</li>
+                    <li>Лучшее место для выступлений</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 6: ТЕХНИЧЕСКАЯ ЗОНА -->
+    <section id="tech" class="content_section">
+        <div class="space_card">
+            <div class="space_card_image">
+                <img src="{{ url_for('static', filename='images/space6.jpg') }}" alt="Техника" onerror="this.src='https://via.placeholder.com/600x400/333/fff?text=Техническая+зона'">
+            </div>
+            <div class="space_card_content">
+                <h2 class="space_card_title">Техническая зона</h2>
+                <ul class="space_card_list">
+                    <li>Пультовая звукорежиссера</li>
+                    <li>Световой пульт</li>
+                    <li>Много спецэффектов</li>
+                    <li>Техническая поддержка</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК ИСТОРИИ -->
+    <section id="history" class="content_section">
+        <div class="history_block">
+            <h2 class="history_block_title">История и концепция</h2>
+            <p><strong>Concert Maker</strong> — пространство, где рождается музыка, сделанный за две недели.</p>
+            <p>Именно тут вы можете начать свой путь арктера, певца, музыканта, и тд.</p>
+            <div class="history_stats">
+                <div class="history_stat">10+ концертов</div>
+                <div class="history_stat">50+ артистов</div>
+                <div class="history_stat">10k+ зрителей</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="back_to_top" onclick="scrollToTop()" title="Наверх">↑</button>
+</div>
+
+<!-- НИЖНЕЕ МЕНЮ -->
+<div class="dropping_menu">
+    <a class="dropping_menu_buttons" href="/">Главная</a>
+    <a class="dropping_menu_buttons dropping_menu_buttons_pressed" href="/space">Пространство</a>
+    <a class="dropping_menu_buttons" href="/poster">Афиша</a>
+    <a class="dropping_menu_buttons" href="/gallery">Галерея</a>
+    <a class="dropping_menu_buttons" href="/guests">Гостям</a>
+    <a class="dropping_menu_buttons" href="/contacts">Контакты</a>
+</div>
+
+<script src="{{ url_for('static', filename='space.js') }}"></script>
+</body>
+</html>

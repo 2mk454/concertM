@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Гостям | Concert maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='guests.css') }}">
+</head>
+<body>
+
+<div class="upper_menu">
+    <a class="concert_maker_main_name" href="/">Concert maker</a>
+    <div class="user_tablet">
+        {% if userdata.is_placeholder %}
+        <a class="placeholder_login_button" href="login">Login</a>
+        {% else %}
+        <div class="userdata_name">{{userdata.name}}</div>
+        {% endif %}
+        <img class="userdata_photo" src="{{userdata.photo}}">
+    </div>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div class="main_page">
+
+    <!-- Заголовок раздела -->
+    <div class="page_header">
+        <h1 class="title">Гостям</h1>
+        <p class="lower_title">Вся необходимая информация для посещения концертов</p>
+    </div>
+
+    <!-- Навигация по странице (якоря) -->
+    <div class="page_navigation">
+        <a href="#rules" class="nav_link">Правила посещения</a>
+        <a href="#faq" class="nav_link">FAQ</a>
+        <a href="#map" class="nav_link">Схема проезда</a>
+    </div>
+
+    <!-- БЛОК 1: ПРАВИЛА ПОСЕЩЕНИЯ -->
+    <section id="rules" class="content_section">
+        <h2 class="section_title">Правила посещения</h2>
+
+        <div class="rules_grid">
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Билеты</h3>
+                <ul class="rule_list">
+                    <li>Вход только при наличии билета</li>
+                    <li>Электронные билеты необходимо показать на входе</li>
+                    <li>Возврат билетов невозможен</li>
+                </ul>
+            </div>
+
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Работа</h3>
+                <ul class="rule_list">
+                    <li>Открытие дверей: за 1 час до начала концерта</li>
+                    <li>После концерта еще час не выходить из здания</li>
+                    <li>avava</li>
+                </ul>
+            </div>
+
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Запрещено</h3>
+                <ul class="rule_list">
+                    <li>Пронос всех угрожающих вещей</li>
+                    <li>Курение в помещении</li>
+                    <li>Тут то что вы любите делать</li>
+                </ul>
+            </div>
+
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Дресс-код</h3>
+                <ul class="rule_list">
+                    <li>Специальных требований нет</li>
+                    <li>Гардероб работает бесплатно или платно(в зависимости где концерт)</li>
+                </ul>
+            </div>
+
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Правила поведения</h3>
+                <ul class="rule_list">
+                    <li>Не мешайте другим зрителям</li>
+                    <li>Следуйте указаниям персонала</li>
+                </ul>
+            </div>
+
+            <div class="rule_card">
+                <div class="rule_icon"></div>
+                <h3 class="rule_title">Детям</h3>
+                <ul class="rule_list">
+                    <li>Дети до 6 лет проходят бесплатно без отдельного места</li>
+                    <li>Будьте аккуратнее.Есть концерты только для взрослых!!!!!!!!!!!!!!!!!!</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 2: FAQ (ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ) -->
+<section id="faq" class="content_section">
+    <h2 class="section_title">❓ Часто задаваемые вопросы</h2>
+
+    <div class="faq_container">
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Можно ли отменить концерт?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Только ценой вашей почки.</p>
+            </div>
+        </details>
+
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Есть ли бесплатная организация концерта?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Нет.</p>
+            </div>
+        </details>
+
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Можно ли фотографировать?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Фотографировать нужно прежде всего.С чем потом делать разоблачения</p>
+            </div>
+        </details>
+
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Как узнать подробнее о концерте?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Нажать на "Подробнее".</p>
+            </div>
+        </details>
+
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Можно ли прийти с животным?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Нет.</p>
+            </div>
+        </details>
+
+        <details class="faq_item">
+            <summary class="faq_question">
+                <span class="faq_q">Что делать, если я(организатор) опоздал на свой концерт?</span>
+                <span class="faq_toggle">▼</span>
+            </summary>
+            <div class="faq_answer">
+                <p>Сожалеть о сделанном.</p>
+            </div>
+        </details>
+    </div>
+</section>
+    <!-- БЛОК 3: СХЕМА ПРОЕЗДА -->
+    <section id="map" class="content_section">
+        <h2 class="section_title">Схема проезда</h2>
+
+        <div class="map_container">
+            <div class="map_info">
+
+                <div class="contact_block">
+                    <h3 class="info_title">Контакты:</h3>
+                    <p>Телефон: <a href="tel:+74951234567">+7(996)3851176</a></p>
+                </div>
+            </div>
+
+            <!-- Карта -->
+            <div class="map_frame">
+                <div class="map_placeholder">
+                    <!-- Здесь можно вставить iframe карты -->
+                    <iframe
+                        src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&source=constructor"
+                        width="100%"
+                        height="400"
+                        frameborder="0"
+                        title="Карта проезда">
+                    </iframe>
+                </div>
+
+                <div class="map_buttons">
+                    <a href="https://yandex.ru/maps" target="_blank" class="map_button">Яндекс.Карты</a>
+                    <a href="https://google.com/maps" target="_blank" class="map_button">Google Maps</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="back_to_top" onclick="scrollToTop()" title="Наверх">↑</button>
+
+</div>
+
+<!-- НИЖНЕЕ МЕНЮ (навигация по разделам) -->
+<div class="dropping_menu">
+    <a class="dropping_menu_buttons" href="/">Главная</a>
+    <a class="dropping_menu_buttons" href="/space">Пространство</a>
+    <a class="dropping_menu_buttons" href="/poster">Афиша</a>
+    <a class="dropping_menu_buttons" href="/gallery">Галерея</a>
+    <a class="dropping_menu_buttons dropping_menu_buttons_pressed" href="/guests">Гостям</a>
+    <a class="dropping_menu_buttons" href="/contacts">Контакты</a>
+</div>
+
+<script src="{{ url_for('static', filename='guests.js') }}"></script>
+</body>
+</html>

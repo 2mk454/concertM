@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Афиша | Concert Maker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='poster.css') }}">
+</head>
+<body>
+<div class="upper_menu">
+    <a class="concert_maker_main_name" href="/">Concert maker</a>
+    <div class="user_tablet">
+        <!-- Проверяем есть ли userdata и не является ли он placeholder -->
+        {% if userdata and userdata.is_placeholder %}
+        <a class="placeholder_login_button" href="/login">Login</a>
+        {% elif userdata and userdata.name %}
+        <div class="userdata_name">{{ userdata.name }}</div>
+        {% else %}
+        <a class="placeholder_login_button" href="/login">Login</a>
+        {% endif %}
+
+        <!-- Проверяем есть ли фото -->
+        {% if userdata and userdata.photo %}
+        <img class="userdata_photo" src="{{ userdata.photo }}" alt="Фото">
+        {% else %}
+        <img class="userdata_photo" src="{{ url_for('static', filename='images/default-avatar.png') }}" alt="Аватар">
+        {% endif %}
+    </div>
+</div>
+
+<div class="main_page">
+    <h1 class="title">Афиша</h1>
+    <p class="lower_title">Предстоящие мероприятия</p>
+
+    <!-- Горизонтальный ползунок для фильтров -->
+    <div class="poster_filters_container">
+        <div class="poster_filters_wrapper">
+            <a href="#all" class="poster_filter active" data-filter="all">Все</a>
+            <a href="#rock" class="poster_filter" data-filter="rock">Рок</a>
+            <a href="#jazz" class="poster_filter" data-filter="jazz">Джаз</a>
+            <a href="#pop" class="poster_filter" data-filter="pop">Поп</a>
+            <a href="#electronic" class="poster_filter" data-filter="electronic">Электроника</a>
+            <a href="#classical" class="poster_filter" data-filter="classical">Классика</a>
+            <a href="#today" class="poster_filter" data-filter="today">Сегодня</a>
+            <a href="#week" class="poster_filter" data-filter="week">Эта неделя</a>
+            <a href="#month" class="poster_filter" data-filter="month">Этот месяц</a>
+        </div>
+    </div>
+
+    <!-- Лента мероприятий -->
+    <div class="poster_grid" id="poster-grid">
+
+        <!-- Карточка 1 -->
+        <div class="poster_card" data-genre="rock" data-date="2024-06-15" data-artist="rock-band">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/con1.jpg') }}" alt="Концерт 'Пошумим блин'" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Рок+фестиваль'">
+                <span class="poster_card_date">Скоро</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Классический концерт</h3>
+                <p class="poster_card_artist">'Пошумим блин'</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Классика</span>
+                    <span class="poster_card_time">19:00</span>
+                </div>
+                <p class="poster_card_description">Самый лучший концерт в мире, именно здесь соберутся все известные звёзды мира. Таки как: MrBeast, T-series, Jeffry Epstein и множество других! Лучшие хиты за 20 лет.</p>
+                <a href="/poster/1" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="poster_card" data-genre="jazz" data-date="2024-06-18" data-artist="jazz-band">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/s2.jpg') }}" alt="Роконрол" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Джазовый+вечер'">
+                <span class="poster_card_date">18 июня 2024</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Роконрол</h3>
+                <p class="poster_card_artist">Еееееееееее рок</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Рок</span>
+                    <span class="poster_card_time">20:00</span>
+                </div>
+                <p class="poster_card_description">Рок, которой мы заслужили.</p>
+                <a href="/poster/2" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="poster_card" data-genre="pop" data-date="2024-06-20" data-artist="pop-star">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/s3.png') }}" alt="Тренды" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Поп+концерт'">
+                <span class="poster_card_date">Никогда</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Роблокс тренды</h3>
+                <p class="poster_card_artist">𓅃𓉔𓇌, 𓇋𓅓 𓎼𓄿𓇌</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Разное</span>
+                    <span class="poster_card_time">19:30</span>
+                </div>
+                <p class="poster_card_description">𓆑𓇋𓈖𓄿𓃭𓃭𓇌 𓇋 𓎼𓏏 𓃀𓄿𓈖𓈖𓂧!! 𓇌𓅲𓉔. 𓇋𓅓 𓎼𓄿𓇌, 𓇋 𓃭𓆯 𓃀𓇌𓋴.</p>
+                <a href="/poster/3" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+
+        <!-- Карточка 4 -->
+        <div class="poster_card" data-genre="electronic" data-date="2024-06-22" data-artist="dj">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/electronic1.jpg') }}" alt="Электронная музыка" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Electronic+Night'">
+                <span class="poster_card_date">22 июня 2024</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Electronic Night</h3>
+                <p class="poster_card_artist">DJ Smash</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Электроника</span>
+                    <span class="poster_card_time">23:00</span>
+                </div>
+                <p class="poster_card_description">Ночь электронной музыки. Лучшие треки и световое шоу.</p>
+                <a href="/poster/4" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+
+        <!-- Карточка 5 -->
+        <div class="poster_card" data-genre="classical" data-date="2024-06-25" data-artist="orchestra">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/classical1.jpg') }}" alt="Симфонический оркестр" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Симфонический+оркестр'">
+                <span class="poster_card_date">25 июня 2024</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Симфонический оркестр</h3>
+                <p class="poster_card_artist">Оркестр им. Чайковского</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Классика</span>
+                    <span class="poster_card_time">19:00</span>
+                </div>
+                <p class="poster_card_description">Великие произведения классической музыки. Чайковский, Моцарт, Бетховен.</p>
+                <a href="/poster/5" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+
+        <!-- Карточка 6 -->
+        <div class="poster_card" data-genre="rock" data-date="2024-06-28" data-artist="metal-band">
+            <div class="poster_card_image">
+                <img src="{{ url_for('static', filename='images/metal1.jpg') }}" alt="Метал-концерт" onerror="this.src='https://via.placeholder.com/300x200/333/fff?text=Метал+фестиваль'">
+                <span class="poster_card_date">28 июня 2024</span>
+            </div>
+            <div class="poster_card_content">
+                <h3 class="poster_card_title">Метал-фестиваль</h3>
+                <p class="poster_card_artist">Коррозия металла</p>
+                <div class="poster_card_info">
+                    <span class="poster_card_genre">Рок/Метал</span>
+                    <span class="poster_card_time">20:00</span>
+                </div>
+                <p class="poster_card_description">Фестиваль тяжелой музыки. 5 групп, мощный звук и драйв.</p>
+                <a href="/poster/6" class="poster_card_button">Подробнее</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Кнопка "Наверх" -->
+    <button class="back_to_top" onclick="scrollToTop()" title="Наверх">↑</button>
+</div>
+
+<div class="dropping_menu">
+    <a class="dropping_menu_buttons" href="/">Главная</a>
+    <a class="dropping_menu_buttons" href="/space">Пространство</a>
+    <a class="dropping_menu_buttons dropping_menu_buttons_pressed" href="/poster">Афиша</a>
+    <a class="dropping_menu_buttons" href="/gallery">Галерея</a>
+    <a class="dropping_menu_buttons" href="/guests">Гостям</a>
+    <a class="dropping_menu_buttons" href="/contacts">Контакты</a>
+</div>
+
+<script src="{{ url_for('static', filename='poster.js') }}"></script>
+</body>
+</html>

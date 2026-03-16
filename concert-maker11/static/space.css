@@ -1,0 +1,213 @@
+/* Основные стили как в других категориях */
+.main_page {
+    margin-top: 5%;
+    margin-left: 22%;
+    padding: 20px;
+}
+
+.title {
+    color: rgb(255, 255, 255);
+    font-size: 76px;
+    margin-bottom: 10px;
+}
+
+.lower_title {
+    color: rgb(200, 200, 200);
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+/* Горизонтальный ползунок для типов */
+.space_tabs_container {
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin: 30px 0 40px;
+    padding: 5px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(80, 80, 80) rgb(30, 30, 30);
+}
+
+.space_tabs_container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.space_tabs_container::-webkit-scrollbar-track {
+    background: rgb(30, 30, 30);
+    border-radius: 3px;
+}
+
+.space_tabs_container::-webkit-scrollbar-thumb {
+    background: rgb(80, 80, 80);
+    border-radius: 3px;
+}
+
+.space_tabs_wrapper {
+    display: inline-block;
+}
+
+.space_tab {
+    display: inline-block;
+    padding: 12px 30px;
+    margin-right: 15px;
+    background-color: rgb(30, 30, 30);
+    color: rgb(200, 200, 200);
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 18px;
+    transition: all 0.3s;
+    border: 1px solid rgb(50, 50, 50);
+}
+
+.space_tab:hover {
+    background-color: rgb(50, 50, 50);
+    color: white;
+}
+
+.space_tab.active {
+    background-color: rgb(80, 80, 80);
+    color: white;
+    border-color: rgb(100, 100, 100);
+}
+
+/* Карточки пространства */
+.content_section {
+    margin: 40px 0;
+    scroll-margin-top: 20px;
+}
+
+.space_card {
+    display: flex;
+    background-color: rgb(20, 20, 20);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgb(40, 40, 40);
+    transition: transform 0.3s;
+}
+
+.space_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.space_card_image {
+    width: 300px;
+    height: 250px;
+    flex-shrink: 0;
+    background-color: rgb(30, 30, 30);
+}
+
+.space_card_image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.space_card_content {
+    padding: 25px;
+    color: rgb(200, 200, 200);
+}
+
+.space_card_title {
+    color: white;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.space_card_list {
+    list-style: none;
+    padding: 0;
+}
+
+.space_card_list li {
+    padding: 8px 0;
+    color: rgb(180, 180, 180);
+    font-size: 16px;
+    border-bottom: 1px solid rgb(40, 40, 40);
+}
+
+.space_card_list li:last-child {
+    border-bottom: none;
+}
+
+/* Блок истории */
+.history_block {
+    background-color: rgb(20, 20, 20);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid rgb(40, 40, 40);
+}
+
+.history_block_title {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.history_block p {
+    color: rgb(180, 180, 180);
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.history_stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.history_stat {
+    flex: 1;
+    padding: 20px;
+    background-color: rgb(30, 30, 30);
+    border-radius: 10px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    border: 1px solid rgb(50, 50, 50);
+}
+
+/* Кнопка наверх */
+.back_to_top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: rgb(60, 60, 60);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.back_to_top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back_to_top:hover {
+    background-color: rgb(80, 80, 80);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .space_card {
+        flex-direction: column;
+    }
+
+    .space_card_image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .history_stats {
+        flex-direction: column;
+    }
+}
